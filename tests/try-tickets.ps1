@@ -62,9 +62,21 @@ Test-Ticket -Folder '09-finance-has-no-drive' -Works { [bool](Get-SmbShare -Name
         -FolderEnumerationMode AccessBased | Out-Null
 }
 
+# The firewall ignores traffic that stays inside one computer, so this ticket needs a server outside.
+# Any answer counts, even "page not found", because it proves that the game got through.
 Get-NetFirewallProfile | Set-NetFirewallProfile -Enabled True
-Test-Ticket -Folder '11-game-stuck-connecting' -Works { (Test-Game) -eq 0 } -Fix {
-    Write-Host (Get-Content "$env:LOCALAPPDATA\Moorhop\moorhop.log" -Tail 1)
+$outside = @((Resolve-DnsName -Name 'example.com' -Type A | Where-Object { $_.Type -eq 'A' }).IPAddress)[0]
+$hosts = 'C:\Windows\System32\drivers\etc\hosts'
+(Get-Content -LiteralPath $hosts) -replace '^127\.0\.0\.1 play', "$outside play" | Set-Content -LiteralPath $hosts -Encoding ASCII
+Clear-DnsClientCache
+function Get-GameAnswer {
+    [void](Test-Game)
+    $line = Get-Content "$env:LOCALAPPDATA\Moorhop\moorhop.log" -Tail 1
+    Write-Host "      $line"
+    return $line
+}
+Test-Ticket -Folder '11-game-stuck-connecting' -Works { (Get-GameAnswer) -match 'answered|returned an error' } -Fix {
+    Write-Result 'the log says that access is forbidden' ((Get-GameAnswer) -match 'forbidden')
     Disable-NetFirewallRule -DisplayName 'HomeShield Family - blocked app 0x4D48'
 }
 
