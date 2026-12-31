@@ -13,6 +13,10 @@ The company is **Larkmoor Games**, a made-up game studio with 30 staff. The lab 
 
 Every script checks that it is running on the right lab machine before it does anything. On any other computer, it stops and changes nothing. See [how the safety check works](setup/README.md#how-the-safety-check-works).
 
+## What was tested
+
+The scripts ran on throwaway Windows Server 2025 and Ubuntu machines. **Nobody has built the complete lab from this guide yet, and the Active Directory scripts never ran against a real domain.** [TESTING.md](TESTING.md) has the full list.
+
 ## Start here
 
 1. [Set up the lab](setup/README.md)

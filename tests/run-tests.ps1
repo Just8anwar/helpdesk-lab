@@ -122,6 +122,17 @@ if ($onWindows) {
                     $known = @($found.Parameters.Keys | Where-Object { $_ -like "$parameter*" }).Count -gt 0
                     if (-not $known) { $problems += "$commandName has no -$parameter" }
                 }
+                elseif ($element -is [Management.Automation.Language.VariableExpressionAst] -and $element.Splatted) {
+                    # Options that are collected in a table first, like @newUser.
+                    $variable = $element.VariablePath.UserPath
+                    $table = $tree.FindAll({ $args[0] -is [Management.Automation.Language.AssignmentStatementAst] }, $true) |
+                        Where-Object { $_.Left.Extent.Text -eq "`$$variable" } | Select-Object -First 1
+                    $keys = @($table.Find({ $args[0] -is [Management.Automation.Language.HashtableAst] }, $true).KeyValuePairs | ForEach-Object { $_.Item1.Extent.Text })
+                    if ($keys.Count -eq 0) { $problems += "cannot read the options in @$variable" }
+                    foreach ($key in $keys) {
+                        if (-not $found.Parameters.ContainsKey($key)) { $problems += "$commandName has no -$key" }
+                    }
+                }
             }
         }
         Write-Result "$(Get-ShortName $file.FullName) uses real commands" ($problems.Count -eq 0) ($problems -join '; ')
