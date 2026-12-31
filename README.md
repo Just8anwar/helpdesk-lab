@@ -24,3 +24,7 @@ The scripts ran on throwaway Windows Server 2025 and Ubuntu machines. **Nobody h
 3. [Work on the 15 tickets](tickets/README.md)
 4. [Write up what you did](writeups/README.md)
 5. [Practise 40 interview questions](interview/README.md)
+
+## Licence
+
+[MIT](LICENSE).
