@@ -78,8 +78,7 @@ $game = 'C:\Program Files\Larkmoor Games\Moorhop\Moorhop.exe'
 function Test-Game { return (Start-Process -FilePath $game -ArgumentList '/check' -Wait -PassThru).ExitCode }
 Write-Result 'the game starts' ((Test-Game) -eq 0) (Get-Content "$env:LOCALAPPDATA\Moorhop\moorhop.log" -Tail 5 | Out-String)
 
-$tickets = Join-Path $copy 'tickets'
-if (Test-Path (Join-Path $PSScriptRoot 'try-tickets.ps1')) { . (Join-Path $PSScriptRoot 'try-tickets.ps1') }
+. (Join-Path $PSScriptRoot 'try-tickets.ps1')
 
 $web | Stop-Job
 Write-Host ''

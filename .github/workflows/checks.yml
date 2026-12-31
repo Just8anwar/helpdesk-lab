@@ -63,5 +63,6 @@ jobs:
           $found | Format-Table RuleName, ScriptName, Line, Message -AutoSize -Wrap | Out-String -Width 200
           if ($found) { exit 1 }
       - name: Try the scripts for real on this throwaway machine
+        if: ${{ !cancelled() }}
         shell: powershell
         run: ./tests/try-on-github.ps1

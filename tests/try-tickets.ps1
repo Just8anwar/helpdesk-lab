@@ -5,7 +5,7 @@ function Test-Ticket {
     param([string]$Folder, [scriptblock]$Works, [scriptblock]$Fix)
     try {
         Write-Result "$Folder works before" (& $Works)
-        & (Join-Path $tickets "$Folder\break.ps1")
+        & (Join-Path $copy "tickets\$Folder\break.ps1")
         Write-Result "$Folder is broken by its script" (-not (& $Works))
         & $Fix
         Write-Result "$Folder is repaired by its solution" (& $Works)

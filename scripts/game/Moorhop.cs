@@ -211,7 +211,10 @@ class GameWindow : Form
         using (var font = new Font("Segoe UI", 14F))
         {
             e.Graphics.FillRectangle(Brushes.DarkOliveGreen, 0, ground, ClientSize.Width, 90);
-            e.Graphics.FillEllipse(Brushes.ForestGreen, 90, ground - 40 - frogHeight, 50, 40);
+            float top = ground - 40 - frogHeight;
+            e.Graphics.FillEllipse(Brushes.ForestGreen, 90, top, 50, 40);
+            e.Graphics.FillEllipse(Brushes.White, 112, top - 8, 16, 16);
+            e.Graphics.FillEllipse(Brushes.Black, 119, top - 3, 6, 6);
             e.Graphics.FillRectangle(Brushes.SaddleBrown, reedX, ground - 60, 22, 60);
             e.Graphics.DrawString("Score " + score + "   Best " + best, font, Brushes.Black, 16, 12);
         }
