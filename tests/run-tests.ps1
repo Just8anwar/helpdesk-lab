@@ -149,3 +149,4 @@ if ($RunScripts) {
 Write-Host ''
 if ($script:failed -gt 0) { Write-Host "$($script:failed) checks failed." -ForegroundColor Red; exit 1 }
 Write-Host 'All checks passed.' -ForegroundColor Green
+exit 0

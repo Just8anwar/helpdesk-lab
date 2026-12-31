@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Look for mistakes in the shell scripts
         run: git ls-files '*.sh' | xargs shellcheck -x
       - name: Check the kit
@@ -31,10 +31,10 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Add the server tools
         shell: powershell
-        run: Install-WindowsFeature RSAT-AD-PowerShell, GPMC, RSAT-DHCP, DNS -IncludeManagementTools | Format-Table Success, RestartNeeded
+        run: Install-WindowsFeature AD-Domain-Services, GPMC, RSAT-DHCP, DNS -IncludeManagementTools | Format-Table Success, RestartNeeded
       - name: Check the kit in Windows PowerShell 5.1
         shell: powershell
         run: ./tests/run-tests.ps1 -RunScripts

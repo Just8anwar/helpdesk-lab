@@ -1,7 +1,7 @@
 <#
     Builds the practice game from the source code in this folder and installs it on LM-PC01.
     It uses the C# compiler that is part of Windows, so nothing is downloaded.
-    Run it again to repair the game.
+    Run it again to reinstall the game.
 #>
 [CmdletBinding()]
 param()
@@ -30,8 +30,12 @@ function Invoke-Compiler {
 Invoke-Compiler -Source 'Moorhop.cs' -Output $game -Target 'winexe'
 Invoke-Compiler -Source 'MoorGuard.cs' -Output $guard -Target 'exe'
 
-Set-Content -LiteralPath (Join-Path $settingsFolder 'settings.ini') -Encoding ASCII -Value 'Width=960', 'Height=540', 'Fullscreen=0'
-# Players must be able to save their settings.
+# A reinstall keeps the settings of the player, like most real games do.
+$settings = Join-Path $settingsFolder 'settings.ini'
+if (-not (Test-Path -LiteralPath $settings)) {
+    Set-Content -LiteralPath $settings -Encoding ASCII -Value 'Width=960', 'Height=540', 'Fullscreen=0'
+}
+# Players must be able to change their settings.
 & icacls.exe $settingsFolder /grant '*S-1-5-32-545:(OI)(CI)M' | Out-Null
 
 if (-not (Get-Service -Name MoorGuard -ErrorAction SilentlyContinue)) {
