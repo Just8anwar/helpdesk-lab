@@ -25,6 +25,23 @@ jobs:
             grep -q 'STOPPED. Nothing was changed' <<<"$output" || { echo "$file: $output"; exit 1; }
             echo "ok    $file refuses to run here"
           done
+      - name: The ticketing system must start and show its sign-in page
+        run: |
+          cd setup/glpi
+          printf 'GLPI_DB_HOST=db\nGLPI_DB_PORT=3306\nGLPI_DB_NAME=glpi\nGLPI_DB_USER=glpi\nGLPI_DB_PASSWORD=%s\n' "$(openssl rand -hex 20)" > .env
+          docker compose up -d --quiet-pull
+          for try in $(seq 60); do
+            if curl -sL http://localhost:8080 | grep -qi 'name="_glpi_csrf_token"\|login_name\|fieldlogin'; then
+              echo "ok    GLPI answered after about $((try * 5)) seconds"
+              docker compose exec -T glpi php bin/console --version || true
+              exit 0
+            fi
+            sleep 5
+          done
+          docker compose ps
+          docker compose logs --tail 40
+          curl -sL http://localhost:8080 | head -40
+          exit 1
 
   windows:
     name: Windows scripts on Windows Server 2025
