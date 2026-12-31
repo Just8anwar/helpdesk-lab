@@ -26,12 +26,13 @@ Test-Ticket -Folder '04-game-wants-anticheat' -Works { (Test-Game) -eq 0 } -Fix 
     Start-Service -Name MoorGuard
 }
 
-$network = (Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway } | Select-Object -First 1)
-$prefix = ($network.IPv4Address.IPAddress | Select-Object -First 1) -replace '\d+$', ''
+$route = Get-NetRoute -DestinationPrefix '0.0.0.0/0' | Sort-Object RouteMetric | Select-Object -First 1
+$own = Get-NetIPAddress -InterfaceIndex $route.InterfaceIndex -AddressFamily IPv4 | Select-Object -First 1
+$prefix = $own.IPAddress -replace '\d+$', ''
 $module = Join-Path $copy 'scripts\guard\LabGuard.psm1'
 (Get-Content -LiteralPath $module -Raw).Replace("'10.20.30.'", "'$prefix'") | Set-Content -LiteralPath $module -Encoding ASCII
 Test-Ticket -Folder '05-only-google-works' -Works {
-    (Get-DnsClientServerAddress -InterfaceIndex $network.InterfaceIndex -AddressFamily IPv4).ServerAddresses -notcontains '8.8.8.8'
+    (Get-DnsClientServerAddress -InterfaceIndex $route.InterfaceIndex -AddressFamily IPv4).ServerAddresses -notcontains '8.8.8.8'
 } -Fix {
     $adapter = Get-NetIPAddress -AddressFamily IPv4 | Where-Object IPAddress -like "$prefix*"
     Set-DnsClientServerAddress -InterfaceIndex $adapter.InterfaceIndex -ResetServerAddresses
