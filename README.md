@@ -19,3 +19,4 @@ Every script checks that it is running on the right lab machine before it does a
 2. [Create the fake company](setup/6-create-the-company.md)
 3. [Work on the 15 tickets](tickets/README.md)
 4. [Write up what you did](writeups/README.md)
+5. [Practise 40 interview questions](interview/README.md)
