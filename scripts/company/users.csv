@@ -1,0 +1,31 @@
+FirstName,LastName,Username,Department,JobTitle,Manager,Phone,EmployeeId
+Helena,Brandt,helena.brandt,Management,Chief Executive Officer,,201,LM1001
+Victor,Osei,victor.osei,Management,Chief Operating Officer,helena.brandt,202,LM1002
+Amina,Haddad,amina.haddad,HR,HR Manager,helena.brandt,203,LM1003
+Lucas,Meyer,lucas.meyer,HR,Recruiter,amina.haddad,204,LM1004
+Chloe,Fournier,chloe.fournier,HR,HR and Front Desk Assistant,amina.haddad,205,LM1005
+Robert,Finch,robert.finch,Finance,Finance Manager,helena.brandt,206,LM1006
+Ingrid,Solberg,ingrid.solberg,Finance,Accountant,robert.finch,207,LM1007
+Tomasz,Zielinski,tomasz.zielinski,Finance,Payroll Specialist,robert.finch,208,LM1008
+Grace,Mbeki,grace.mbeki,Finance,Finance Assistant,robert.finch,209,LM1009
+Sofia,Marino,sofia.marino,Marketing,Marketing Manager,victor.osei,210,LM1010
+Daniel,Cho,daniel.cho,Marketing,Community Manager,sofia.marino,211,LM1011
+Leila,Benali,leila.benali,Marketing,Social Media Specialist,sofia.marino,212,LM1012
+Oscar,Lindgren,oscar.lindgren,Marketing,Graphic Designer,sofia.marino,213,LM1013
+Nina,Petrova,nina.petrova,Marketing,Events Coordinator,sofia.marino,214,LM1014
+Marcus,Webb,marcus.webb,PlayerSupport,Player Support Manager,victor.osei,215,LM1015
+Yuki,Tanaka,yuki.tanaka,PlayerSupport,Player Support Agent,marcus.webb,216,LM1016
+Fatima,Idrissi,fatima.idrissi,PlayerSupport,Player Support Agent,marcus.webb,217,LM1017
+Jonas,Keller,jonas.keller,PlayerSupport,Player Support Agent,marcus.webb,218,LM1018
+Carla,Nunes,carla.nunes,PlayerSupport,Player Support Agent,marcus.webb,219,LM1019
+Ethan,Brooks,ethan.brooks,PlayerSupport,Player Support Agent,marcus.webb,220,LM1020
+Priya,Nair,priya.nair,Development,Lead Developer,victor.osei,221,LM1021
+Omar,Khalil,omar.khalil,Development,Game Developer,priya.nair,222,LM1022
+Elena,Popescu,elena.popescu,Development,Gameplay Programmer,priya.nair,223,LM1023
+Ben,Carter,ben.carter,Development,QA Tester,priya.nair,224,LM1024
+Mei,Lin,mei.lin,Development,3D Artist,priya.nair,225,LM1025
+Andre,Silva,andre.silva,Development,Build Engineer,priya.nair,226,LM1026
+Karim,Mansour,karim.mansour,IT,IT Manager,victor.osei,227,LM1027
+Julia,Novak,julia.novak,IT,System Administrator,karim.mansour,228,LM1028
+Noah,Fischer,noah.fischer,IT,Network Technician,karim.mansour,229,LM1029
+Alex,Rowe,alex.rowe,IT,Helpdesk Technician,karim.mansour,230,LM1030

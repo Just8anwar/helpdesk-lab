@@ -16,3 +16,4 @@ Every script checks that it is running on the right lab machine before it does a
 ## Start here
 
 1. [Set up the lab](setup/README.md)
+2. [Create the fake company](setup/6-create-the-company.md)

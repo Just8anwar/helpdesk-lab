@@ -44,6 +44,9 @@ Do them in this order, because each one needs the one before.
 3. [Build the Windows 11 PC, LM-PC01](3-windows-client.md)
 4. [Build the Linux server, lm-srv01](4-linux-server.md)
 5. [Start the ticketing system](5-ticketing-system.md)
+6. [Create the company](6-create-the-company.md): users, groups, shared folders, printer, VPN and game
+
+The [company information sheet](company-info.md) lists the staff, addresses and rules. You need it for the tickets.
 
 ## How the safety check works
 

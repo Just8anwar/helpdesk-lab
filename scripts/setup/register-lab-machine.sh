@@ -3,7 +3,7 @@
 # Run it once inside lm-srv01, never on your real PC:  sudo bash register-lab-machine.sh
 set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-# shellcheck source=../guard/lab-guard.sh
+# shellcheck source=SCRIPTDIR/../guard/lab-guard.sh
 . "$here/../guard/lab-guard.sh"
 assert_lab_machine register
 

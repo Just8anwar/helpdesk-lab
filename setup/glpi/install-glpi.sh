@@ -3,7 +3,7 @@
 # Safe to run more than once. Usage:  sudo bash install-glpi.sh
 set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-# shellcheck source=../../scripts/guard/lab-guard.sh
+# shellcheck source=SCRIPTDIR/../../scripts/guard/lab-guard.sh
 . "$here/../../scripts/guard/lab-guard.sh"
 assert_lab_machine
 

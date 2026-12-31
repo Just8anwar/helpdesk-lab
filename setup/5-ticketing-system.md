@@ -47,3 +47,5 @@ For each practice ticket, make a ticket in GLPI first and work in it like you wo
 Take a snapshot of lm-srv01 called **ticketing works**.
 
 You now have a working office with nobody in it.
+
+Next: [create the company](6-create-the-company.md)
